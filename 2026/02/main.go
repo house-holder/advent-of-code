@@ -10,45 +10,49 @@ import (
 // Part 1 ----------------------------------------------------------------------
 var pattern = []string{"r", "o", "y", "g", "b", "v"}
 
-type Robot struct {
-	Position      int
-	TotalDistance int
+type Bot struct {
+	Pos       int
+	TotalDist int
 }
 
-func (r *Robot) advance() {
-	r.TotalDistance++
-	r.Position++
-	if r.Position > 5 {
-		r.Position = 0
+func (b *Bot) advance() {
+	b.TotalDist++
+	b.Pos++
+	if b.Pos > 5 {
+		b.Pos = 0
 	}
 }
 
-func (r *Robot) move(target string) {
+func (b *Bot) move(target string) {
 	for {
-		r.advance()
-		if pattern[r.Position] == target {
+		b.advance()
+		if pattern[b.Pos] == target {
 			break
 		}
 	}
 }
 
-func evalPart1(input string) int {
-	bot := Robot{Position: 0, TotalDistance: 0}
-	cleanInput := strings.Trim(input, " ")
-	programs := strings.Split(cleanInput, "\n")
+func evalPart1(input string) {
+	programs := strings.Split(strings.Trim(input, "\n"), "\n")
 
 	for _, program := range programs {
+		bot := Bot{Pos: 0, TotalDist: 0}
 		for _, instruction := range program {
 			bot.move(string(instruction))
 		}
+		fmt.Println("Dist:", bot.TotalDist)
 	}
-	return bot.TotalDistance
 }
 
 // Part 2 ----------------------------------------------------------------------
-func evalPart2(input string) int {
+func evalPart2(input string) {
+	programs := strings.Split(strings.Trim(input, "\n"), "\n")
 
-	return 0
+	for _, program := range programs {
+		bot := Bot{Pos: 0, TotalDist: 0}
+
+	}
+
 }
 
 func main() {
@@ -58,5 +62,5 @@ func main() {
 	}
 	body := string(bytes)
 
-	fmt.Println(evalPart1(body))
+	evalPart1(body)
 }
