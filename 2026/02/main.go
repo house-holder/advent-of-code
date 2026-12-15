@@ -40,7 +40,7 @@ func (b *Bot) RunProgram(input string) int {
 	for _, rune := range input {
 		b.MoveUntilTarget(string(rune))
 	}
-	return bot.TotalDist
+	return b.TotalDist
 }
 
 func (b *Bot) Advance(steps int) {
